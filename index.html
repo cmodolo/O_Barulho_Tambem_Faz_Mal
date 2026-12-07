@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ACALMA AULA - investigação sonora dos ambientes escolares realizada pelos alunos.">
+  <title>ACALMA AULA | Monitoramento Sonoro Escolar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="identidade">
+      <img src="logo-ceja.webp" alt="Logomarca do Colégio Estadual José de Alencar" class="logo">
+      <div>
+        <p class="instituicao">COLÉGIO ESTADUAL JOSÉ DE ALENCAR</p>
+        <h1>ACALMA AULA</h1>
+        <p class="subtitulo">Monitoramento da qualidade sonora dos ambientes escolares</p>
+      </div>
+    </div>
+    <div class="selo">Projeto de Robótica e Programação</div>
+  </header>
+
+  <main class="container">
+    <section class="introducao">
+      <div>
+        <span class="etiqueta">INVESTIGAÇÃO ESCOLAR</span>
+        <h2>Como está o ambiente sonoro da nossa escola?</h2>
+        <p>Os estudantes utilizaram Arduino Uno, sensor de som KY-037, display OLED e barra gráfica de LEDs para observar e comparar as leituras sonoras em diferentes espaços do colégio.</p>
+      </div>
+      <div class="data-projeto">
+        <span>Data registrada na ficha</span>
+        <strong>02/12/2026</strong>
+        <small>Turma: 2º B</small>
+      </div>
+    </section>
+
+    <section class="aviso">
+      <strong>Importante:</strong> os números apresentados são leituras analógicas relativas do sensor KY-037. Não são valores de decibéis (dB) calibrados. Leituras iguais a zero foram mantidas conforme o registro manuscrito.
+    </section>
+
+    <section class="indicadores" aria-label="Resumo das medições">
+      <article class="indicador">
+        <span>Ambientes avaliados</span>
+        <strong id="totalAmbientes">6</strong>
+      </article>
+      <article class="indicador">
+        <span>Maior média registrada</span>
+        <strong id="maiorMedia">237</strong>
+        <small>Corredores</small>
+      </article>
+      <article class="indicador">
+        <span>Menor média registrada</span>
+        <strong id="menorMedia">0</strong>
+        <small>Biblioteca, pátio, quadra e refeitório</small>
+      </article>
+      <article class="indicador">
+        <span>Maior barra observada</span>
+        <strong>9/10</strong>
+        <small>Corredores</small>
+      </article>
+    </section>
+
+    <section class="secao">
+      <div class="cabecalho-secao">
+        <div>
+          <span class="etiqueta">VISUALIZAÇÃO DOS DADOS</span>
+          <h2>Comparação entre os ambientes</h2>
+        </div>
+        <p>Valores médios registrados pelo sensor</p>
+      </div>
+      <div class="painel-grafico">
+        <canvas id="graficoAmbientes" role="img" aria-label="Gráfico de barras comparando a média das leituras sonoras por ambiente"></canvas>
+      </div>
+    </section>
+
+    <section class="grade-graficos">
+      <article class="cartao-grafico">
+        <h3>Leituras realizadas</h3>
+        <p class="descricao-cartao">Comparação das três medições em cada ambiente.</p>
+        <div class="grafico-menor">
+          <canvas id="graficoLeituras" role="img" aria-label="Gráfico de linhas com as três leituras por ambiente"></canvas>
+        </div>
+      </article>
+      <article class="cartao-grafico">
+        <h3>Quantidade de LEDs acesos</h3>
+        <p class="descricao-cartao">Registro feito pelos estudantes na barra gráfica.</p>
+        <div class="grafico-menor">
+          <canvas id="graficoLeds" role="img" aria-label="Gráfico de barras com a quantidade de LEDs acesos"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="secao">
+      <div class="cabecalho-secao">
+        <div>
+          <span class="etiqueta">REGISTRO ORIGINAL</span>
+          <h2>Tabela de coleta de dados</h2>
+        </div>
+      </div>
+      <div class="tabela-responsiva">
+        <table>
+          <thead>
+            <tr>
+              <th>Ambiente</th><th>Horário</th><th>Leitura 1</th><th>Leitura 2</th><th>Leitura 3</th><th>Média</th><th>LEDs</th><th>Classificação</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </div>
+      <p class="nota-tabela">Classificação visual baseada na quantidade de LEDs anotada na ficha: OK (0–3), ATENÇÃO (4–7) e ALTO (8–10).</p>
+    </section>
+
+    <section class="grade-inferior">
+      <article class="cartao-texto">
+        <span class="etiqueta">O QUE OS DADOS MOSTRAM?</span>
+        <h2>Principais observações</h2>
+        <ul>
+          <li>Os corredores apresentaram a maior média registrada: <strong>237</strong>, com 9 dos 10 segmentos da barra gráfica acesos, classificados como <strong>ALTO</strong>.</li>
+          <li>A sala de aula apresentou média <strong>27</strong>, com 2 LEDs acesos, classificada como <strong>OK</strong>.</li>
+          <li>Biblioteca, pátio, quadra e refeitório tiveram leituras iguais a zero na ficha.</li>
+          <li>Na observação escrita pelo grupo, foi indicado aumento do ruído quando o sinal tocou.</li>
+        </ul>
+      </article>
+      <article class="cartao-texto destaque">
+        <span class="etiqueta">REFLEXÃO DOS ESTUDANTES</span>
+        <h2>Por que isso importa?</h2>
+        <p>O grupo registrou que o excesso de ruído pode dificultar a atenção, a compreensão e a aprendizagem. A investigação ajuda a refletir sobre atitudes que favorecem um ambiente escolar mais confortável para todos.</p>
+        <p class="frase-final">Tecnologia, observação e conscientização para melhorar a convivência na escola.</p>
+      </article>
+    </section>
+
+    <section class="metodologia">
+      <h2>Como a investigação foi realizada?</h2>
+      <div class="passos">
+        <div><b>01</b><span>Montagem do circuito com Arduino, KY-037 e display OLED.</span></div>
+        <div><b>02</b><span>Observação das leituras e dos LEDs em diferentes espaços.</span></div>
+        <div><b>03</b><span>Registro manual, comparação dos resultados e elaboração de gráficos.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>ACALMA AULA</strong> · Projeto de Robótica e Programação</p>
+    <p>Colégio Estadual José de Alencar · Dados transcritos da ficha de campo dos estudantes</p>
+  </footer>
+
+  <script>
+    // Dados transcritos da ficha manuscrita. Os horários ilegíveis ou ausentes
+    // não foram inventados e aparecem como "Não informado".
+    const dados = [
+      { ambiente: "Sala de aula", horario: "22:04", leituras: [44, 14, 23], media: 27, leds: 2 },
+      { ambiente: "Biblioteca", horario: "22:06", leituras: [0, 0, 0], media: 0, leds: 0 },
+      { ambiente: "Pátio", horario: "22:08", leituras: [0, 0, 0], media: 0, leds: 0 },
+      { ambiente: "Quadra", horario: "22:10", leituras: [0, 0, 0], media: 0, leds: 0 },
+      { ambiente: "Corredores", horario: "Não informado", leituras: [237, 237, 237], media: 237, leds: 9 },
+      { ambiente: "Refeitório", horario: "22:12", leituras: [0, 0, 0], media: 0, leds: 0 }
+    ];
+
+    function classificacao(leds) {
+      if (leds <= 3) return { texto: "OK", classe: "ok" };
+      if (leds <= 7) return { texto: "ATENÇÃO", classe: "atencao" };
+      return { texto: "ALTO", classe: "alto" };
+    }
+
+    const corpo = document.getElementById("corpoTabela");
+    dados.forEach(item => {
+      const c = classificacao(item.leds);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${item.ambiente}</td>
+        <td>${item.horario}</td>
+        <td>${item.leituras[0]}</td>
+        <td>${item.leituras[1]}</td>
+        <td>${item.leituras[2]}</td>
+        <td><strong>${item.media}</strong></td>
+        <td>${item.leds}/10</td>
+        <td><span class="status ${c.classe}">${c.texto}</span></td>`;
+      corpo.appendChild(tr);
+    });
+
+    const labels = dados.map(d => d.ambiente);
+    const cores = ["#e4a72d", "#159b79", "#159b79", "#159b79", "#d94a45", "#159b79"];
+
+    if (window.Chart) {
+      Chart.defaults.font.family = "'Segoe UI', Arial, sans-serif";
+      Chart.defaults.color = "#52616b";
+
+      new Chart(document.getElementById("graficoAmbientes"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Média das leituras relativas",
+            data: dados.map(d => d.media),
+            backgroundColor: cores,
+            borderRadius: 8,
+            maxBarThickness: 58
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ` Média: ${ctx.raw} (leitura relativa)` } }
+          },
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: "Leitura relativa do KY-037" }, grid: { color: "#edf0f2" } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById("graficoLeituras"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            { label: "Medição 1", data: dados.map(d => d.leituras[0]), borderColor: "#167c75", backgroundColor: "#167c75", tension: 0.25 },
+            { label: "Medição 2", data: dados.map(d => d.leituras[1]), borderColor: "#e4a72d", backgroundColor: "#e4a72d", tension: 0.25 },
+            { label: "Medição 3", data: dados.map(d => d.leituras[2]), borderColor: "#d94a45", backgroundColor: "#d94a45", tension: 0.25 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom" } },
+          scales: { y: { beginAtZero: true }, x: { grid: { display: false } } }
+        }
+      });
+
+      new Chart(document.getElementById("graficoLeds"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "LEDs acesos",
+            data: dados.map(d => d.leds),
+            backgroundColor: "#d94a45",
+            borderRadius: 7
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, max: 10, ticks: { stepSize: 1 }, title: { display: true, text: "Segmentos acesos (0 a 10)" } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    } else {
+      document.querySelectorAll(".painel-grafico, .grafico-menor").forEach(el => {
+        el.innerHTML = "<p class='erro-grafico'>Para visualizar os gráficos, abra a página com conexão à internet.</p>";
+      });
+    }
+  </script>
+</body>
+</html>
